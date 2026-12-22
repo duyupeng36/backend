@@ -1,0 +1,6 @@
+CompileFlags:
+  Compiler: g++
+  Add:
+    - -std=c++23
+    - -fmodules
+    - -fmodule-file=std=/home/dyp/.cache/clang-std/std.pcm
