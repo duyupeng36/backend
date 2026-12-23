@@ -1,346 +1,461 @@
-# 后端工程师：2.5 年学习计划
+# 后端工程师：3 年学习计划（36 个月）
 
 ```mermaid
 graph TD
-    subgraph P1["🟢 Phase 1 · 计算机基础 + C++（M1-12）"]
-        CPP["现代 C++（C++23）<br/>M1-4"]
-        DSA["数据结构与算法<br/>M5-7"]
-        CORE["计组 + 操作系统<br/>M8-9"]
-        NET["计算机网络 + 用户态 TCP/IP<br/>M10"]
-        DB["数据库原理<br/>M11-12"]
-        CPP --> DSA --> CORE --> NET --> DB
+    subgraph P1["🟢 Phase 1 · 计算机基础（M1-20，20 个月）"]
+        C["C 语言<br/>M1-2"]
+        DSA["数据结构与算法<br/>C 实现第一遍 · M3-7"]
+        CPP["现代 C++（C++23）<br/>M8-11"]
+        DSA2["数据结构第二遍<br/>C++ 实现 · M12"]
+        CO["计算机组成原理<br/>M13-14"]
+        OS["操作系统<br/>M15-16"]
+        NET["计算机网络<br/>M17-18"]
+        DB["数据库系统原理<br/>M19-20"]
+        C --> DSA --> CPP --> DSA2 --> CO --> OS --> NET --> DB
     end
 
-    subgraph P2["🔵 Phase 2 · Golang 后端技术栈（M13-30）"]
-        G1["Go 语言精通<br/>M13-15"]
-        G2["Web 后端技术栈<br/>M16-19"]
-        G3["微服务与中间件<br/>M20-22"]
-        G4["云原生 + 分布式<br/>M23-26"]
-        G5["系统设计 + 源码 + 求职<br/>M27-30"]
-        G1 --> G2 --> G3 --> G4 --> G5
+    subgraph P2["🔵 Phase 2 · Golang 后端开发工程师（M21-36，16 个月）"]
+        G1["Go 语言核心与并发<br/>M21-22"]
+        G2["Go 进阶与 runtime<br/>M23"]
+        G3["Web 后端与存储层<br/>M24-25"]
+        G4["中间件与容器化<br/>M26-27"]
+        G5["微服务与分布式<br/>M28-32"]
+        G6["部署与可观测<br/>M33"]
+        G7["系统设计 + 源码 + 求职<br/>M34-36"]
+        G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G7
     end
 
-    KV_CPP["mini-kv-cpp"]
-    TCPIP["用户态 TCP/IP 协议栈<br/>+ HTTP demo"]
+    KV["mini-kv<br/>内存版 KV 存储"]
+    TCPIP["user-tcpip<br/>用户态 TCP/IP 协议栈 + HTTP demo"]
     MINIDB["mini-db<br/>B+Tree 存储引擎 + 迷你 SQL"]
     PROJ1["项目① url-shortener-pro"]
     PROJ2["项目② microservice-platform"]
-    PROJ3["项目③ distributed-kv / 可观测平台"]
+    PROJ3["项目③ distributed-kv"]
 
     DB --> P2
-    CPP -.-> KV_CPP
-    DSA -.-> KV_CPP
+    CPP -.-> KV
+    DSA2 -.-> KV
     NET -.-> TCPIP
     DB -.-> MINIDB
-    G2 -.-> PROJ1
-    G3 -.-> PROJ2
-    G4 -.-> PROJ3
+    G3 -.-> PROJ1
+    G5 -.-> PROJ2
+    G5 -.-> PROJ3
 ```
 
 ---
 
-> 总时长 30 个月：**Phase 1 计算机基础 + C++（M1–M12，12 个月）** → **Phase 2 Golang 后端技术栈（M13–M30，18 个月）**。
+> 总时长 36 个月（3 年）：**Phase 1 计算机基础（M1–M20，20 个月）** → **Phase 2 Golang 后端开发工程师（M21–M36，16 个月）**。
 > 全程**项目实践驱动**：每个月都有可运行、可展示的交付物；理论服务于项目，项目反过来逼出理论的深度。
+> 其中**数据结构学两遍**是本计划的核心设计：M3–M7 用 C 实现（强化 C），M12 用 C++ 再实现（强化 C++），多出的时间主要花在这里。
 
 ## 仓库结构
 
-本仓库是 2.5 年学习的**总控仓库**（计划 + 笔记 + 刷题 + 日志）；6 个主线项目各自独立建仓，`04-projects/README.md` 只做索引。
+本仓库是 3 年学习的**总控仓库**（计划 + 笔记 + 刷题 + 日志），同时是 [manifest](https://github.com/duyupeng36/manifest) 定义的 `repo` 多仓检出根：18 个仓库各自独立，远端默认分支 `master`，工作区分支 `br`。下面每个编号目录都是**独立仓库**，`04-projects/README.md` 只做项目索引。
 
 ```
-backend/
-├── README.md                     # 2.5 年计划（总入口）
-├── AGENTS.md                     # 编码 agent 的仓库工作说明
-├── .gitignore                    # C/C++、Go 构建产物；05-resources/ 与 *.pdf 不入库
-├── .vscode/settings.json         # 编辑器设置（formatOnSave 等），仅此文件入库
-├── 01-notes/                     # 技术笔记，按计划的 11 个模块组织
-│   ├── README.md                 # 笔记规范 + 模块索引
-│   ├── 01-cpp/                   # M1–M4
-│   ├── 02-dsa/                   # M5–M7
-│   ├── 03-computer-organization/ # M8
-│   ├── 04-os/                    # M9
-│   ├── 05-network/               # M10
-│   ├── 06-database/              # M11–M12
-│   ├── 07-go/                    # M13–M15
-│   ├── 08-web/                   # M16–M19
-│   ├── 09-microservices/         # M20–M22
-│   ├── 10-distributed/           # M23–M26
-│   └── 11-system-design/         # M27–M28
-├── 02-algorithms/                # 刷题线（全程不断）
-│   ├── README.md                 # 刷题统计表：进度、错题重做记录
-│   ├── solutions/                # 题解，按专题分目录（文件名：题号-名称.语言）
-│   │   ├── array-linkedlist/  hash/  two-pointers/  stack-queue/
-│   │   ├── binary-tree/  heap/  binary-search/  string/
-│   │   └── graph/  dp/  backtracking/  greedy/
-│   └── templates/                # 手撕模板：二分、图、DP、链表骨架
-├── 03-blog/                      # 对外输出文章（草稿 → 成稿）
-├── 04-projects/
-│   └── README.md                 # 6 个主线项目索引：链接 + 状态 + 收官标准
-└── 05-interview/                 # M29–M30 使用
-    ├── qbank/                    # 面试题库：每题 = 原理 + 项目佐证
-    └── system-design/            # 系统设计文档 5+ 篇
+backend/                        # 总控仓（本地检出目录名为 br_backend_master）
+├── README.md                   # 本文件：3 年计划（总入口）
+├── AGENTS.md                   # 编码 agent 的仓库工作说明
+├── .gitignore                  # 忽略 .repo/ 与 7 个子仓目录，父仓不含子仓内容
+├── .vscode/settings.json       # 编辑器设置（formatOnSave 等），仅此文件入库
+├── 01-notes/                   # 笔记仓索引，下辖 7 个独立笔记子仓
+│   ├── README.md               # 子仓索引 + 检出说明
+│   ├── 01-modern-c/            # Modern C
+│   ├── 02-modern-cpp/          # 现代 C++
+│   ├── 03-data-structures-and-algorithms/
+│   ├── 04-computer-organization/
+│   ├── 05-operating-systems/
+│   ├── 06-computer-networks/
+│   └── 07-database-systems/
+├── 02-algorithms/              # 刷题线（全程不断）
+├── 03-blogs/                   # 对外输出文章（草稿 → 成稿）
+├── 04-projects/                # 项目索引仓
+│   ├── README.md               # 主线项目索引：仓库链接 + 状态 + 收官标准
+│   ├── mini-kv/                # 独立仓库（计划原名 mini-kv-cpp）
+│   ├── user-tcpip/             # 独立仓库
+│   └── mini-db/                # 独立仓库
+├── 05-interview/               # M35–M36 使用
+├── 06-exercises/               # 练习题
+└── 07-resources/               # 后端学习资料（private 仓，刻意不设 MIT）
 ```
 
-> `01-notes/` 各模块目录内含 README.md（该模块的计划笔记清单，清单即规划）；`02-algorithms/solutions/` 各专题目录与 `03-blog/`、`05-interview/` 两个子目录目前为空（.gitkeep 占位）。
+> 各编号目录都是独立仓库，`01-notes/`、`04-projects/` 是索引型父仓，其 `.gitignore` 忽略子仓目录，因此父仓的提交不包含子仓内容。检出命令与推送注意事项见 `AGENTS.md`。`01-notes/` 下 7 个笔记子仓的顺序与 Phase 1 的七门课一一对应，笔记按子仓归档。
 >
-> 规划中、**尚未创建**的目录（需要时按此命名新建）：`docs/`（`plan/adjustments.md` 计划变更日志、`resources.md` 资源清单、`templates/` 周记/月度复盘/自检清单模板）；`logs/`（`weekly/` 周记、`monthly/` 月度复盘，对应 git tag）。
+> 规划中、**尚未创建**的目录（需要时按此命名新建）：`02-algorithms/solutions/`（题解，按专题分目录，文件名「题号-名称.语言」）与 `02-algorithms/templates/`（手撕模板：二分、图、DP、链表骨架）；`05-interview/qbank/`（面试题库，每题 = 原理 + 项目佐证）与 `05-interview/system-design/`（系统设计文档 5+ 篇）；`docs/`（`plan/adjustments.md` 计划变更日志、`resources.md` 资源清单、`templates/` 周记/月度复盘/自检清单模板）；`logs/`（`weekly/` 周记、`monthly/` 月度复盘，对应 git tag）。
+
+## 目标与时间盒
+
+**目标：跳槽**。因此每条验收都以「能否在面试里讲深、能否 5 分钟演示、有没有量化数据」为准。
+
+- **主线 36 个月（M1–M36，3 年）即硬上限**。这 6 个月的延长已全部用于「数据结构两遍加时」与「恢复此前砍掉的内容」，**因此顺延额度已经用尽**。
+- **不再顺延**：某月落后，只能靠**当月约 5h 的月度缓冲**与**阶段末的收口时间**吸收；落后超过 1 个月，立即砍范围——砍阅读量、砍源码深挖、砍长文数量、砍可选实现——**永不砍项目交付，永不动投递窗口**。
+- **进度检查点**：M12 / M20 / M27 / M32 各对照一次。任一检查点落后 >1 个月，当场砍范围，不顺延。
+- **求职准备滚动进行**：每个项目收官当月更新简历与项目讲述稿——url-shortener-pro 在 M27、microservice-platform 在 M30、distributed-kv 在 M33。**M31 起投递**（此时已有两个收官项目），M33–M36 为面试季。若想更早试水，可在 M27 短链收官后就开始投递。
 
 ## 0. 总原则
 
 1. **项目驱动，不是课程驱动**。每学一个知识点，必须在项目里用一次；用不上的知识先不学。
 2. **输出倒逼输入**。每个月产出：代码仓库（有 tag）+ 一篇技术笔记/博客 + 周记（每周）。
 3. **两条永不间断的线**：
-   - 算法线：每周 3–5 道 LeetCode（全程约 500 题），从 M5 正式开始、贯穿到 M30。
+   - 算法线：每周 3–5 道 LeetCode（全程约 500–600 题），从 M3（数据结构与算法第一遍）正式开始、贯穿到 M36。
    - 英语线：官方文档、论文、源码一律读英文；每周精读 1 篇英文技术文章。
 4. **时间预算**（在职状态下的可持续节奏）：
    - 工作日：2h/天（1h 理论阅读 + 1h 编码）
    - 周末：5h/天（项目为主）
-   - 合计 ≈ **20h/周**，每月 ≈ 80h
-5. **验收标准**：每月底做一次自检（见「每月自检清单」），不合格不带病推进——降速补课，宁可延后 1 个月，不留下理解债。
-6. **C 语言不单独安排学习时间**：C++ 已覆盖绝大部分 C 语法结构；后续项目用到 C 时直接查文档（K&R / man 手册），不为其分配专门周。
+   - 合计 ≈ **20h/周**，折合每月 ≈ **85h**；排期按每月 80h 保守估算，余下约 5h 即当月缓冲
+5. **验收标准**：每月底做一次自检（见「每月自检清单」），不合格不带病推进——降载补课，不留下理解债。自检第 3 条（CI 与测试）**从 M2 起即可满足**，因为最小 CI 在 M2 就接入，不等到 C++ 阶段。**注意：3 年是硬上限，补课只能在后续月份内降载吸收，不能顺延出计划。**
+6. **C 语言单独安排，并用数据结构来强化**：M1–M2 把 C 的语法、指针、内存管理与工具链打扎实，紧接着 M3–M7 用 C 实现一遍数据结构与算法——指针、动态内存、结构体、多文件工程全在真实代码里反复用，C 才算真正过关。
+7. **数据结构学两遍，第二遍独立成月**：第一遍（M3–M7，5 个月）用 C 实现，强化 C；学完 C++ 后用**整个 M12** 用 C++ 再实现一遍，强化 C++——模板、RAII、concepts、迭代器、异常安全全在这一遍里落地。同一套数据结构用两种语言各写一遍，是这条计划里最划算的一次重复，也是本次延长 6 个月的主要用途。
 
 ---
 
-## Phase 1 · 计算机基础 + C++（M1–M12）
+## Phase 1 · 计算机基础（M1–M20，20 个月）
 
 ### 阶段目标
 
-- 精通现代 C++，以 **C++23** 为基线标准（重点），理解从源码到二进制的完整链路。
-- 手写核心数据结构与算法，复杂度分析成为本能。
-- 吃透 CSAPP 级别的系统观：缓存、并发、虚拟内存、I/O。
-- 理解数据库内核：索引、事务、日志、恢复。
-- **三个主线项目**（都放进 GitHub，写好 README + 设计文档）：
-  1. **mini-kv-cpp** —— C++ 实现的持久化 KV 存储（贯穿 M2–M7）
-  2. **user-tcpip** —— 用户态 TCP/IP 协议栈 + HTTP demo（M10）
-  3. **mini-db** —— B+Tree 存储引擎 + 迷你 SQL 层（M11–M12）
+- 打通 **C → 数据结构（C 实现）→ C++ → 数据结构（C++ 实现）** 的语言主线，以 **C++23** 为基线标准，理解从源码到二进制的完整链路。
+- 手写核心数据结构与算法**两遍**：第一遍用 C（M3–M7，5 个月）强化 C，第二遍用 C++（M12，独立成月）强化 C++；复杂度分析成为本能。
+- 吃透 CSAPP 级别的系统观：缓存、并发、虚拟内存、I/O、文件系统。
+- 掌握网络分层与 TCP/IP 协议族，能自己实现一个在真机上跑得起来的简化协议栈。
+- 理解数据库内核：存储、索引、事务、日志、恢复。
+- **三个主线项目**（都已建仓，写好 README + 设计文档）：
+  1. **mini-kv**（计划原名 `mini-kv`，仓库已建为 [mini-kv](https://github.com/duyupeng36/mini-kv)）—— C++ 实现的**内存版** KV 存储：哈希表 + 跳表索引 + 并发读写 + 工程化（贯穿 M8–M12）；持久化与 B+ 树由 mini-db 承载，两者不重复实现
+  2. **user-tcpip** —— 用户态 TCP/IP 协议栈 + HTTP demo（M17–M18）
+  3. **mini-db** —— B+Tree 存储引擎 + 迷你 SQL 层（M19–M20）
 
 ### 月度安排
 
-#### M1 · C++ 基础语法与底层工具链（快节奏打底）
+#### M1 · C 语言基础与工具链
 
-- C++23 基础语法速通（覆盖绝大部分 C 语法结构）：类型/控制流/函数、指针与数组、字符串（C 字符串 + `std::string`/`std::string_view`）、结构体、引用 vs 指针、函数重载/默认参数、命名空间、`auto` 与结构化绑定
-- 动态内存：`new/delete`、常见内存错误；valgrind / ASan（`-fsanitize=address`）
-- 工具链：g++ 15（**基线 `-std=c++23`**，编译链接全流程 `-E -S -c`、静态/动态库）、GDB（断点、watch、backtrace、core dump）、Makefile/CMake 入门
+- C 语法速通：类型、运算符、控制流、函数、作用域与存储类
+- 指针与数组：指针运算、数组退化、多级指针、函数指针、`const` 与指针的组合用法
+- 结构体、联合体、枚举、位域；预处理与宏（`#define`、条件编译、头文件守卫）
+- 工具链：gcc（**基线 `-std=c23`，`-Wall -Wextra`**）、编译链接全流程 `-E -S -c`、静态库与动态库、Makefile 入门。基线已定为 **C23**，与主教材《Modern C》一致，并在 M1 的 Makefile 里写死 `-std=c23`
 - Linux 基础：shell、文件权限、进程查看、`/proc`
-- **交付**：C++ 基础练习集（字符串处理用上 `std::string_view`/`std::format` + `vec` 类 + 单元测试）；GDB 实战调试记录（4 个刻意 bug 定位成文）；工具链产物观察笔记
-- 阅读：《C++ Primer》(第 5 版) 第 1–4 章 + Beej's Network Programming 前 2 章（概念预热）
+- **交付**：C 基础练习集（字符串处理 + 动态数组 `dynarray`）；GDB 实战调试记录（4 个刻意 bug 定位成文）；工具链产物观察笔记
+- 阅读：《Modern C》**第 1–6 章**（类型、控制流、函数、指针与数组——本书主讲现代 C 的内存模型，指针部分比 K&R 更贴近今天的实践）；《C 程序设计语言》(K&R) 第 5 章指针作为对照
 
-#### M2 · C++ 核心（面向对象 + 资源管理）
+#### M2 · C 语言核心：内存与工程
 
-- 类与对象、构造/析构、拷贝控制（三/五法则、`= default`/`= delete`）、运算符重载；RAII——本阶段最重要的思想；异常安全；`const` 体系、`static_cast` 系列
-- STL 第一遍：`vector/deque/list/map/unordered_map` 的使用与复杂度
-- **交付**：**mini-kv-cpp 立项**——实现 `get/set/del` 的内存版 KV（哈希表 + 链地址法），带 Benchmark 脚本
-- 阅读：《C++ Primer》(第 5 版) 第 5–13 章
+- 动态内存：`malloc`/`calloc`/`realloc`/`free`；常见内存错误（越界、泄漏、悬垂指针、重复释放）
+- 字符串与缓冲区：C 字符串、`strncpy` 陷阱、缓冲区溢出；自研带长度边界的字符串函数
+- 多文件工程：头文件设计、`extern`、链接属性、`static` 的两种含义；用 Makefile 组织多目录项目
+- 调试与检测：GDB 进阶（断点、watch、backtrace、core dump）；valgrind 与 ASan（`-fsanitize=address`）
+- 用 C 把数据结构起个头：动态数组、单链表、哈希表（链地址法）——M3 起正式进入数据结构与算法，全程用 C 实现
+- 最小 CI：GitHub Actions 跑「编译 + 单元自测 + ASan」——从 M2 起就让每月自检第 3 条可满足
+- **交付**：自研容器库第一版（`dynarray` / `list` / `hashmap`，纯 C 实现，`void*` 泛型接口）+ 单元自测 + GitHub Actions 绿灯；valgrind 零泄漏报告
+- 阅读：《Modern C》**第 7–12 章**（动态内存、字符串、多文件工程、链接与存储类）+ 《C 陷阱与缺陷》选读；K&R 第 7–8 章可作对照
 
-#### M3 · 现代 C++（C++11→17 演进 + C++20/23 新标准）
+#### M3 · 数据结构（一）：线性结构 + 排序（C 实现）
 
-- 右值引用、移动语义、完美转发；智能指针（`unique_ptr/shared_ptr/weak_ptr`）
-- 模板进阶：函数/类模板、特化、SFINAE → **concepts**、变参模板
-- **C++20/23 新特性**：`ranges`、协程（coroutines）、modules、`consteval/constinit`、三路比较 `<=>`、`std::format`/`std::print`/`std::println`、`std::expected`、`std::span`/`mdspan`、`flat_map/flat_set`
-- STL 源码选读：`vector` 扩容、`unordered_map`、迭代器与 allocator 概览
-- lambda、`std::function`、`optional/variant/any`
-- **交付**：mini-kv-cpp v0.2——自实现跳表（skip list）作为索引 + 迭代器接口；给 KV 写 C++ 模板版序列化器（用 `std::format`）；**用 ranges/concepts 重构一处接口**
-- 阅读：《Effective Modern C++》条款 1–30；《C++20 - The Complete Guide》+《C++23 - The Complete Guide》(Josuttis) 选读；cppreference 养成查阅习惯（以 C++23 为准）
-
-#### M4 · C++ 并发 + 工程化
-
-- 内存模型与原子操作（`atomic`、memory order 概念级）、互斥锁、条件变量、`std::thread/async/future`；C++20 并发原语：`std::jthread`/`stop_token`、`semaphore`、`latch/barrier`
-- 死锁四条件、锁的粒度与性能；无锁结构概念（不深入实现）
-- CMake 工程化：多目录、第三方库引入、GoogleTest、sanitizer（ASan/TSan）
-- **交付**：mini-kv-cpp v0.3——**WAL（预写日志）+ 崩溃恢复** + 并发读写（读写锁）；CI（GitHub Actions 编译 + 测试 + sanitizer）
-- 阅读：《C++ Concurrency in Action》第 1–7 章（基于 C++11/17，C++20 新原语对照 cppreference）
-
-#### M5 · 数据结构（一）：线性结构 + 排序
-
-- 复杂度分析（摊还分析入门）、数组/链表/栈/队列/双端队列
+- 复杂度分析（大 O/Θ/Ω、摊还分析入门）、数组/链表/栈/队列/双端队列
 - 哈希表：冲突解决、扩容、一致性哈希（概念）
-- 排序：快排/归并/堆排/基数排序；比较器与稳定性
-- LeetCode 启动：数组/链表/哈希/双指针/滑动窗口专题
-- **交付**：自研容器库 `my-stl`（`list/stack/queue/hash_map`）对比 STL 的 benchmark；LeetCode 20 题
+- 排序：快排/归并/堆排/基数排序；比较器与稳定性；手写一遍并与 `qsort` 对比
+- **接口约定（已定）：`void*` 泛型**。容器持有 `void*` 元素与元素大小，由调用方传入回调——`int (*cmp)(const void*, const void*)`、`void (*destroy)(void*)`——类型安全由调用方保证。这是 C 的现实做法，也正是 M12 第二遍要用模板消除的东西
+- **全部用 C 实现**：动态数组、单/双向链表、栈、队列、循环队列、哈希表、堆——自己设计接口、写测试、配 Makefile，指针与动态内存在这里被反复锤炼
+- LeetCode 启动：数组/链表/哈希/双指针/滑动窗口专题（每周 3–5 题，从此不断）
+- **交付**：C 版容器库 `c-containers` 第一版（`dynarray`/`list`/`stack`/`queue`/`hashmap`/`heap`）+ 单元自测 + valgrind 零泄漏报告；排序算法 benchmark；LeetCode 20 题
+- 阅读：《算法（第 4 版）》相关章节；《Hello 算法》对应章节；《Modern C》相关章节（`void*` 泛型正需要它的指针与类型模型）+ 《C 专家编程》选读
 
-#### M6 · 数据结构（二）：树与堆
+#### M4 · 数据结构（二）：树与堆（C 实现）
 
-- BST、AVL/红黑树（原理与旋转，会手写 AVL）、堆与优先队列、Trie、并查集、跳表复习
+- BST、AVL/红黑树（原理与旋转，会手写 AVL）、堆与优先队列、Trie、并查集
 - 线段树/树状数组（至少各写一遍）
-- **交付**：mini-kv-cpp v0.4——把索引替换为自研 **B+ 树**（分裂/合并/范围查询）；LRU/LFU 缓存两种实现；LeetCode 25 题（树/堆专题）
+- **交付**：C 版 BST/AVL/堆/Trie/并查集；LRU/LFU 缓存两种实现（C）；LeetCode 25 题（树/堆专题）
+- 阅读：《算法（第 4 版）》树与平衡树章节
 
-#### M7 · 算法设计 + 图论
+#### M5 · 算法设计 + 图论（C 实现）
 
-- 图：BFS/DFS、拓扑排序、最短路（Dijkstra/Bellman-Ford）、最小生成树、并查集应用
+- 图：存储方式（邻接表/邻接矩阵）、BFS/DFS、拓扑排序、最短路（Dijkstra/Bellman-Ford）、最小生成树、并查集应用
 - 动态规划：背包、区间 DP、状态机 DP；贪心证明思路；回溯；分治
 - 字符串：KMP、Trie 应用
-- **交付**：mini-kv-cpp v1.0 **发布**（性能报告：单线程 QPS、并发吞吐、崩溃恢复正确性测试）；LeetCode 35 题（DP/图专题）；一篇「我如何设计一个 KV 存储」长文
+- **交付**：C 版图算法库（图存储 + BFS/DFS/拓扑/最短路/MST）+ DP 专题实现；LeetCode 35 题（DP/图专题）
+- 阅读：《算法（第 4 版）》图论章节；《Hello 算法》动态规划章节
 
-#### M8 · 计算机组成原理
+#### M6 · 数据结构专题：跳表、B+ 树与存储结构（C 实现）
 
-- 数据表示与运算、指令集体系（以 RISC-V 为主线看汇编，对照 x86-64）
-- CPU：流水线、冒险与转发、缓存层次（重点：cache 局部性、cache line 伪共享）
-- 内存层次、虚拟内存与 MMU、总线、DMA、I/O（中断 vs 轮询）
-- **实践**：写汇编小函数（递归/字符串拷贝）用 `objdump` 反推；做 cache 局部性实验（矩阵遍历顺序对耗时的影响，画出数据）
-- 阅读：《深入理解计算机系统》(CSAPP) 第 1–6、10 章；配套 CMU 15-213 的 lab（Bomb Lab / Cache Lab 至少做两个）
+> 本月是「数据结构学两遍」的加时月之一，专门把后端最常用的三类结构做深，直接服务 mini-kv 与 mini-db。
 
-#### M9 · 操作系统原理 + 系统编程
+- 跳表：多层索引、随机层数、查找/插入/删除；与平衡树的取舍（Redis 为什么用跳表）
+- B 树与 B+ 树：分裂与合并、阶数与高度、范围查询、聚簇与非聚簇——**用 C 实现一遍，直接服务 mini-kv 与 mini-db**
+- 存储结构入门：页与槽页、记录序列化、堆文件——为 M19 数据库课打底
+- 缓存结构：LRU/LFU 的两种实现对比与 benchmark（哈希表 + 双向链表 vs 纯链表）
+- **交付**：C 版跳表（含迭代器）；C 版 B+ 树（分裂/合并/范围查询）；页式记录序列化的小实验 + benchmark 报告
+- 阅读：《算法（第 4 版）》平衡树与 B 树章节；《Redis 设计与实现》跳表与字典章节（提前预热）
 
-- 进程/线程、调度算法、上下文切换；并发原语（信号量、互斥锁、管程）
-- 死锁、内存管理（分段/分页/页面置换）、文件系统（inode、日志式 FS）
-- Linux 系统编程：进程控制、信号、文件 I/O、mmap、多路复用（select/poll/epoll）
-- **实践**：实现迷你**协程/用户态调度器**（ucontext 或手写汇编切换）；用 `strace/perf/top` 解释一个真实程序的行为
-- 阅读：《OSTEP》（免费）重点章节 + APUE 选读（进程/信号/线程/IO）
+#### M7 · 算法综合与 C 阶段收口
 
-#### M10 · 计算机网络 + 用户态协议栈
+- 专题复盘：错题重做、模板固化（二分、图、DP、链表骨架手撕，用 C）
+- 限时训练：每周一次 90 分钟模拟（3 题），练「一次写对」
+- 复杂度直觉：给一段代码先估复杂度，再用实验验证
+- **C 阶段工程收口**：把 M3–M7 的 C 容器库整理成可复用库——统一接口、头文件设计、多目录 Makefile、测试与 benchmark，ASan/valgrind 全绿
+- **交付**：C 容器库 v1.0（带文档与 benchmark）；手撕模板集（C 版）；一篇「用 C 实现数据结构的得与失」长文；LeetCode 累计约 150 题
+- 阅读：《算法导论》作为工具书查阅（不逐章通读）；《Modern C》与《C 陷阱与缺陷》复盘
 
-- 分层模型、以太网帧、ARP、IP、ICMP、TCP（三次握手/四次挥手、滑动窗口、拥塞控制）、UDP、DNS、HTTP/1.1–2、TLS 概念
-- socket 编程全流程
-- **项目 user-tcpip**：在 TUN/TAP 或原始套接字上实现 ARP + IP + ICMP + 简化 TCP（握手、seq/ack、超时重传）+ 一个能响应 curl 的 HTTP demo
-- 阅读：《计算机网络：自顶向下方法》第 1–4 章 + 《TCP/IP 详解 卷1》选读（TCP 章节）
+#### M8 · C++ 基础：从 C 到 C++
 
-#### M11 · 数据库原理（一）：存储与索引
+- C 与 C++ 的差异：引用 vs 指针、函数重载与默认参数、`nullptr`、命名空间、`auto` 与结构化绑定
+- 类与对象、构造/析构、拷贝控制（三/五法则、`= default`/`= delete`）、运算符重载
+- **RAII——本阶段最重要的思想**；异常安全（基本/强/不抛保证）；`const` 体系、`static_cast` 系列
+- 字符串与格式化：`std::string`/`std::string_view`、`std::format`/`std::print`
+- STL 第一遍：`vector`/`deque`/`list`/`map`/`unordered_map` 的使用与复杂度——与 M3–M7 自己手写的 C 版逐个对照
+- **交付**：把 M7 的 C 容器库用 C++ 重写第一版（RAII + 拷贝控制），并写清两版差异——**`void*` + 回调 → 模板 + 类**，这层差异就是第二遍的全部意义；`vec` 类 + 单元测试；**mini-kv 立项（v0.1）**——在 C++ 版哈希表上实现 `get/set/del` 的内存版 KV，带 Benchmark 脚本
+- 阅读：《C++ Primer》(第 5 版) 第 1–4 章，第 5–13 章选读
 
-- 关系模型、SQL 语法（窗口函数、CTE）、范式与反范式
-- 存储引擎：页、槽页、B+ 树索引、聚簇/非聚簇索引、覆盖索引、回表
-- 查询执行：火山模型、连接算法（Nested Loop/Hash/Merge Join）、查询优化器概览
-- **项目 mini-db 启动**：B+ 树存储引擎（页管理、缓冲池、LRU 替换）+ 记录序列化
-- 阅读：《MySQL 是怎样运行的》(小孩子) 全书 + CMU 15-445 讲义/Bustub Lab（Project #1/#2）
+#### M9 · 现代 C++（C++11→17 演进 + C++20/23 新标准）
 
-#### M12 · 数据库原理（二）：事务 + 落地
+- 右值引用、移动语义、完美转发；智能指针（`unique_ptr`/`shared_ptr`/`weak_ptr`）
+- 模板进阶：函数/类模板、特化、SFINAE → **concepts**、变参模板
+- **C++20/23 新特性**：`ranges`、协程（coroutines）、modules、`consteval`/`constinit`、三路比较 `<=>`、`std::format`/`std::print`/`std::println`、`std::expected`、`std::span`/`mdspan`、`flat_map`/`flat_set`
+- lambda、`std::function`、`optional`/`variant`/`any`
+- STL 源码选读：`vector` 扩容、`unordered_map`、迭代器与 allocator 概览
+- **交付**：mini-kv v0.2——自实现跳表（skip list）作为索引 + 迭代器接口；给 KV 写 C++ 模板版序列化器（用 `std::format`）；用 ranges/concepts 重构一处旧接口
+- 阅读：《Effective Modern C++》条款 1–30；《C++20 - The Complete Guide》+《C++23 - The Complete Guide》(Josuttis) 选读；cppreference 养成查阅习惯（以 C++23 为准）
 
-- 事务 ACID、隔离级别、MVCC、锁（两阶段锁）、死锁检测
-- 日志与恢复：WAL、ARIES 思想、检查点；分布式事务概念（2PC）
-- MySQL 实战：索引调优、`EXPLAIN`、慢查询、主从复制、分库分表概念；Redis 五大结构的底层实现（SDS、跳表、字典）
-- **项目 mini-db 收官**：MVCC 或简单两阶段锁 + WAL 崩溃恢复 + 迷你 SQL 解析（`CREATE/INSERT/SELECT WHERE`）；跑通 SQL 逻辑测试集
-- **Phase 1 毕业验收**：三个项目代码整洁、文档完整、演示视频/动图；做一次全年复盘长文
+#### M10 · C++ 并发
+
+- 内存模型与原子操作（`atomic`、memory order 概念级）、互斥锁、条件变量、`std::thread`/`async`/`future`
+- C++20 并发原语：`std::jthread`/`stop_token`、`semaphore`、`latch`/`barrier`
+- 死锁四条件、锁的粒度与性能、伪共享；无锁结构概念（不深入实现）
+- **交付**：mini-kv v0.3——并发读写（读写锁）版本 + 正确性测试；把 M4 的 C 版 LRU 缓存用 C++ 重写一遍（智能指针 + 迭代器）
+- 阅读：《C++ Concurrency in Action》第 1–7 章（基于 C++11/17，C++20 新原语对照 cppreference）
+
+#### M11 · C++ 工程化与工具链
+
+- CMake 工程化：多目录、目标与属性、第三方库引入（FetchContent）、安装与导出
+- GoogleTest/GoogleMock、sanitizer（ASan/TSan/UBSan）、clang-tidy 与 clang-format；CI（GitHub Actions：编译 + 测试 + sanitizer）
+- 性能分析：`perf`、benchmark 方法论（防优化、重复测量、统计口径）
+- **交付**：mini-kv v0.4——CMake 化 + GoogleTest 覆盖核心路径 + CI 绿灯；把 M6 的 C 版 B+ 树与跳表移植为 C++ 模板版（为 M12 做铺垫）
+- 阅读：《Professional CMake》选章；《STL 源码剖析》选读；GoogleTest 官方文档
+
+#### M12 · 数据结构第二遍（C++ 实现）
+
+> 本月是「数据结构学两遍」的加时月之二，也是整个 Phase 1 的 C++ 收官月。**整月只做一件事：把 M3–M7 用 C 实现过的数据结构与算法，用现代 C++ 重新实现一遍。**
+
+- 用模板 + concepts + 迭代器 + allocator 重新实现：`dynarray`/`list`/`stack`/`queue`/`hash_map`、跳表、AVL、B+ 树、LRU/LFU
+- 与第一遍的 `void*` 版和 STL 做三方对比：接口设计、类型安全、异常安全、迭代器语义、复杂度、性能
+- 手写迭代器类别（input/forward/bidirectional）与 allocator 的基本用法，理解 STL 的分层设计
+- **交付**：C++ 版容器库 `my-stl`（`list`/`stack`/`queue`/`hash_map`/跳表/AVL/B+ 树/LRU，模板 + 迭代器）对比 C 版与 STL 的完整 benchmark 报告；mini-kv v1.0 **发布**（性能报告：单线程 QPS、并发吞吐）+ 一篇「我如何设计一个 KV 存储」长文；一篇「同一套数据结构，C 与 C++ 两遍实现的差异」长文
+- 阅读：《STL 源码剖析》重点章节；cppreference 的容器与迭代器文档
+
+> **持久化能力（WAL + 崩溃恢复 + B+ 树索引）不在 mini-kv 做**，由 mini-db 在 M19–M20 承载：那时 M16 的文件系统与 `fsync` 已学完，依赖链才通，也避免与 mini-db 重复实现同一套东西。mini-kv 因此保持「内存版 KV」的清晰定位。
+
+#### M13 · 计算机组成原理（一）：数据与 CPU
+
+- 数据表示与运算：补码、IEEE 754 浮点、溢出与舍入
+- 指令集体系：以 RISC-V 为主线看汇编，对照 x86-64；用 `objdump` 反推 C 代码
+- CPU：流水线、冒险与转发、分支预测；超标量与乱序执行概念
+- **交付**：手写汇编小函数（递归/字符串拷贝）并用 `objdump` 反推对照；「从 C 代码到汇编」观察笔记
+- 阅读：《深入理解计算机系统》(CSAPP) 第 1–4 章——第 4 章「处理器体系结构」正是流水线、冒险与分支预测的出处；配套 CMU 15-213 对应 lab
+
+#### M14 · 计算机组成原理（二）：存储层次与虚拟内存
+
+- 缓存层次：cache 局部性、cache line、伪共享、写策略——用实验量化，不背结论
+- 内存层次与虚拟内存：页表、TLB、多级页表、MMU、缺页
+- 总线、DMA、I/O：中断 vs 轮询
+- **交付**：cache 局部性实验（矩阵遍历顺序对耗时的影响，画出数据）；CSAPP 的 Bomb Lab / Cache Lab 至少完成两个
+- 阅读：《深入理解计算机系统》(CSAPP) 第 6、8、9、10 章——总线与 DMA 在 6.1.2，中断与轮询在第 8 章「异常控制流」
+
+#### M15 · 操作系统（一）：进程、线程与调度
+
+- 进程/线程、上下文切换、调度算法（CFS 思路）；`fork`/`exec`/`wait`、进程关系
+- 并发原语：信号量、互斥锁、条件变量、管程；死锁与死锁避免
+- 信号、进程间通信（管道、共享内存、消息队列、socket）
+- **交付**：迷你**协程/用户态调度器**（ucontext 或手写汇编切换）；用 `strace`/`perf`/`top` 解释一个真实程序的行为
+- 阅读：《OSTEP》虚拟化与并发部分重点章节 + APUE 选读（进程、信号、线程）
+
+#### M16 · 操作系统（二）：内存、文件系统与 Linux 系统编程
+
+- 内存管理：分段/分页、页面置换、mmap、写时复制
+- 文件系统：inode、目录项、日志式文件系统、页缓存；`fsync` 与数据可靠性
+- Linux 系统编程：文件 I/O、多路复用（select/poll/**epoll**）、非阻塞 I/O
+- **交付**：用 epoll 实现并发 echo server，与多线程版对比性能与复杂度；MIT 6.S081 (xv6) 实验至少做 2 个
+- 阅读：《OSTEP》持久化部分 + APUE 选读（文件 I/O、IO 多路复用）
+
+#### M17 · 计算机网络（一）：分层与 TCP/IP
+
+- 分层模型：OSI vs TCP/IP、封装与解封装；以太网帧、MTU
+- ARP、IP（分片、路由、NAT）、ICMP（`ping`/`traceroute` 的原理）
+- TCP：三次握手/四次挥手、状态机、seq/ack、滑动窗口、超时重传、拥塞控制；UDP 与二者选型
+- **项目 user-tcpip 启动**：在 TUN/TAP 或原始套接字上实现 ARP + IP + ICMP + 简化 TCP（握手、seq/ack、超时重传）
+- **交付**：能 `ping` 通自己协议栈的演示；TCP 状态机逐图推演笔记
+- 阅读：《计算机网络：自顶向下方法》第 1–6 章——以太网与 ARP 在第 6 章「链路层和局域网」，ICMP 在第 5 章；版次不同章节号有差异，按手上版本核对 + 《TCP/IP 详解 卷1》TCP 章节选读
+
+#### M18 · 计算机网络（二）：Socket 编程与应用层
+
+- socket 编程全流程：TCP/UDP、选项（`SO_REUSEADDR`、`TCP_NODELAY`）、粘包与分帧
+- 高并发网络模型：每连接一线程 → I/O 多路复用 → Reactor；与 M16 的 epoll 衔接
+- 应用层：DNS 解析过程、HTTP/1.1 与 HTTP/2、TLS 概念（证书、握手）
+- **交付**：**user-tcpip 收官**——一个能响应 `curl` 的 HTTP demo；用 tcpdump/Wireshark 抓包验证的笔记
+- 阅读：Beej's Guide to Network Programming；《计算机网络：自顶向下方法》应用层章节
+
+#### M19 · 数据库系统原理（一）：存储与索引
+
+- 关系模型、关系代数、SQL 语法（连接、子查询、窗口函数、CTE）；范式与反范式
+- 存储引擎：页与槽页、行存与列存、记录序列化、堆文件——与 M6 的存储结构专题衔接
+- 索引：B+ 树索引（聚簇/非聚簇）、覆盖索引、回表、最左前缀与索引失效
+- 缓冲池：页管理、LRU/Clock 替换策略、脏页刷盘
+- **项目 mini-db 启动**：B+ 树存储引擎（页管理、缓冲池 + LRU 替换）+ 记录序列化
+- **交付**：能建表、插入、按主键查询的存储引擎；读 `EXPLAIN` 判断索引使用的实验记录
+- 阅读：《MySQL 是怎样运行的》前半本；CMU 15-445 讲义 + Bustub Project #1
+
+#### M20 · 数据库系统原理（二）：事务、恢复与 SQL 层
+
+- 事务 ACID、隔离级别、异常（脏读/不可重复读/幻读）、MVCC 思路
+- 锁：两阶段锁、意向锁、死锁检测；日志与恢复：WAL、ARIES 思想、检查点；分布式事务概念（2PC）
+- 查询执行：火山模型、连接算法（Nested Loop/Hash/Merge Join）、优化器概览
+- 实战对照：MySQL 索引调优、`EXPLAIN`、慢查询、主从复制、分库分表概念；Redis 五大结构的底层实现（SDS、跳表、字典）
+- **交付**：**mini-db 收官**——B+ 树存储引擎 + WAL 崩溃恢复 + MVCC 或简单两阶段锁 + 迷你 SQL 解析（`CREATE/INSERT/SELECT WHERE`），跑通 SQL 逻辑测试集；**mini-kv 未做的持久化能力由本项目承载**
+- **Phase 1 毕业验收**：三个项目代码整洁、文档完整、有演示视频/动图；做一次 20 个月复盘长文
+- 阅读：《MySQL 是怎样运行的》后半本 + 《数据库系统内幕》选章；CMU 15-445 Project #2
 
 ---
 
-## Phase 2 · Golang 后端技术栈（M13–M30）
+## Phase 2 · Golang 后端开发工程师（M21–M36，16 个月）
 
 ### 阶段目标
 
 - Go 语言与 runtime 达到「面试不怕问原理、线上不怕查性能」的水平。
-- 完整走通：Web 服务 → 微服务 → 云原生/分布式 → 生产级系统设计。
+- 完整走通：Web 服务 → 中间件与容器化 → 微服务 → 分布式 → 部署与可观测，每个环节都有可运行的服务。
+- 补齐工程侧能力：可观测体系、系统设计方法论、源码深挖。
+- **跳槽导向**：每个项目收官即产出「项目讲述稿（架构、取舍、踩坑、量化数据）」，并同步更新简历——不把求职准备堆到最后两个月。
 - **三个主线项目**：
-  1. **url-shortener-pro** —— 短链服务（M16–M19，从单体演进到高并发版）
-  2. **microservice-platform** —— 微服务平台（M20–M22）
-  3. **distributed-kv / observability-platform** —— 分布式 KV（Raft）或可观测平台（M23–M26）
+  1. **url-shortener-pro** —— 短链服务（M24–M27，从单体演进到带缓存与 MQ 的高并发版）
+  2. **microservice-platform** —— 微服务平台（M28–M30）
+  3. **distributed-kv** —— 分布式 KV 与共识（M31–M33）
 
 ### 月度安排
 
-#### M13 · Go 语言核心
+#### M21 · Go 语言核心
 
-- 语法与类型系统：接口（隐式实现、组合）、结构体与组合、错误处理哲学、defer/panic/recover
+- 语法与类型系统：接口（隐式实现、组合）、结构体与组合、错误处理哲学、`defer`/`panic`/`recover`
 - 泛型（类型约束）、反射（会用即可）、包管理（go mod）
 - 工具链：`go test`/`go vet`/`pprof`/`trace`、交叉编译、内嵌资源
 - **交付**：用 Go 重写 mini-kv 的网络版（TCP 协议 + 并发 handler），作为「Go 版 KV」的起点；LeetCode 用 Go 重写 20 题
+- 阅读：《Go 程序设计语言》
 
-#### M14 · Go 并发编程
+#### M22 · Go 并发编程
 
 - goroutine 调度模型（GMP）、channel 语义与模式（fan-in/out、pipeline、worker pool）
 - `sync` 包全家桶、`context` 传播与超时取消、`errgroup`
 - 并发陷阱：数据竞争、channel 泄漏、`-race` 实战
-- **交付**：并发爬虫/下载器（限速、断点续传、取消）+ 数据竞争排查报告；读《Go 专家编程》并发章节
+- **交付**：并发爬虫/下载器（限速、断点续传、取消）+ 数据竞争排查报告；Go 版 KV 加上并发压测
+- 阅读：《Go 专家编程》并发章节 + Go 官方博客（Scheduler 一篇）
 
-#### M15 · Go 进阶 + Runtime
+#### M23 · Go 进阶 + Runtime
 
 - 内存分配（tcmalloc 思路、逃逸分析）、GC（三色标记、调优 GOGC）
 - map/slice/channel 底层结构（hmap、sudog、环形缓冲）、`sync.Pool`
 - 性能分析实战：pprof 火焰图、基准测试、常见优化手段
-- **交付**：对 Go 版 KV 做压测 + 火焰图优化，写出「性能优化实录」；读《Go 语言高级编程》选章 + Go 官方博客（GC、Scheduler 两篇）
+- **Runtime 源码走读**：调度器、GC、chan/map 三处源码，对着 GMP 模型逐段读
+- **交付**：对 Go 版 KV 做压测 + 火焰图优化，写出「性能优化实录」；runtime 源码走读笔记 2 篇
+- 阅读：《Go 语言高级编程》选章 + Go 官方博客（GC 一篇）+ Go runtime 源码
 
-#### M16 · Web 后端基础
+#### M24 · Web 后端基础
 
 - `net/http` 原理（Handler、中间件、路由）、Gin 或 Echo、参数校验、优雅退出
 - 分层架构：handler/service/repository、依赖注入、配置管理（viper）、日志（zap/zerolog）
 - 单元测试与 mock（gomock/testify）
 - **交付**：**url-shortener-pro 立项**——短链生成（发号器：自增/雪花）、302 跳转、过期时间、基础限流
+- 阅读：《Go 程序设计语言》网络章节 + Gin 官方文档
 
-#### M17 · 存储层：MySQL + Redis
+#### M25 · 存储层：MySQL + Redis
 
 - GORM/sqlx、连接池、事务与锁的正确用法、慢查询与索引优化
 - Redis：五大结构实战、持久化、缓存三大问题（穿透/击穿/雪崩）、分布式锁（Redlock 之争）、Lua 脚本
 - **交付**：短链服务加缓存层（Cache Aside + 布隆过滤器）+ MySQL 索引调优报告；做一次缓存与 DB 一致性的实验并写文
+- 阅读：《Redis 设计与实现》对应章节
 
-#### M18 · 消息队列 + 认证 + 服务可靠性
+#### M26 · 消息队列 + 认证 + 服务可靠性
 
 - Kafka（分区、副本、消费组、幂等/Exactly-once 思想）或 RocketMQ/RabbitMQ 选一
 - JWT/OAuth2、RBAC 权限、接口幂等（唯一键 + 去重表）
 - 限流（令牌桶）、熔断降级（gobreaker）、超时与重试设计
 - **交付**：短链服务接入 MQ（点击日志异步入库 + 实时统计）+ 认证鉴权；完成一次故障演练（依赖超时/DB 抖动）
+- 阅读：所选 MQ 的官方文档对应章节
 
-#### M19 · 容器化 + 短链项目收官
+#### M27 · 容器化 + 短链项目收官
 
 - Docker：镜像构建（多阶段）、Compose、网络与存储；Dockerfile 最佳实践
 - Makefile/脚本化开发、环境隔离、配置与密钥管理
 - 压测：wrk/vegeta、基准报告、瓶颈分析（连接池/锁/GC）
-- **交付**：url-shortener-pro **v1.0 发布**：Docker Compose 一键起（app + MySQL + Redis + MQ），压测报告 + 架构文档 + 设计复盘
+- **交付**：url-shortener-pro **v1.0 发布**：Docker Compose 一键起（app + MySQL + Redis + MQ），压测报告 + 架构文档 + 设计复盘；**项目讲述稿 + 简历第一次更新**；想提前试水市场的话，本月即可开始投递
+- 阅读：Docker 官方最佳实践文档
 
-#### M20 · 微服务基础
+#### M28 · 微服务基础
 
 - gRPC + Protobuf（流式、拦截器、错误码）、服务契约管理
-- 服务注册与发现（etcd/Consul/Nacos）、客户端负载均衡、健康检查
+- 服务注册与发现（etcd/Consul/Nacos 三选一）、客户端负载均衡、健康检查
 - 微服务拆分原则（DDD 战术建模入门：限界上下文、聚合）
 - **交付**：**microservice-platform 立项**——拆出 用户/订单/商品 三个服务 + gRPC 通信 + 网关（路由、鉴权）
+- 阅读：《数据密集型应用系统设计》(DDIA) 前 4 章
 
-#### M21 · 微服务治理
+#### M29 · 微服务治理
 
-- 分布式事务：Saga/本地消息表/TCC 选型与实现；分布式 ID（雪花、Leaf 思路）
-- 配置中心（etcd/apollo 思路）、灰度发布、蓝绿发布
+- 分布式事务：Saga / 本地消息表 / TCC **三种都实现一遍并做选型对比**；分布式 ID（雪花、Leaf 两种都实现）
+- 配置中心（etcd/apollo 思路）、灰度发布与蓝绿发布、配置热更新
 - 可观测性接入：结构化日志、TraceID 传播、OpenTelemetry 基础
-- **交付**：平台接入分布式事务（订单-库存-支付链路）+ 全链路 TraceID + 配置热更新
+- **交付**：平台接入分布式事务（订单-库存-支付链路，三种模式各自跑通）+ 全链路 TraceID + 配置热更新
+- 阅读：《数据密集型应用系统设计》(DDIA) 第 5–6 章
 
-#### M22 · 微服务可靠性 + 平台收官
+#### M30 · 微服务可靠性 + 平台收官
 
 - 熔断/限流/降级体系化（gRPC 拦截器统一实现）、超时预算、重试风暴防护
 - 流量网关进阶（认证、限流、灰度）、混沌工程入门（随机注入故障）
-- **交付**：microservice-platform **v1.0 发布**：完整链路（下单→扣库存→支付→消息通知）+ 压测 + 故障注入报告 + 架构文档；读《数据密集型应用系统设计》(DDIA) 前 9 章
+- **交付**：microservice-platform **v1.0 发布**：完整链路（下单→扣库存→支付→消息通知）+ 全链路 TraceID + 压测报告 + 故障注入报告 + 架构文档；**项目讲述稿 + 简历第二次更新**
+- 阅读：《数据密集型应用系统设计》(DDIA) 第 7–9 章
 
-#### M23 · 分布式理论 + 共识
+#### M31 · 分布式理论与共识
 
 - CAP/BASE、一致性模型、Paxos/Raft（论文 + Raft 可视化 + 逐图推演）
 - etcd 架构与 raft 实现选读；分布式时间（向量时钟、TrueTime 思想）
-- **交付**：手写 **Raft 共识库**（选举 + 日志复制，先单机模拟多节点），通过 Raft 论文的场景自测用例
+- **交付**：手写 **Raft 共识库**（选举 + 日志复制 + 持久化，先单机模拟多节点），通过 Raft 论文的场景自测用例——这是项目③ 的地基，范围不可再砍；**本月起正式投递**，用已收官的两个项目与简历进入市场
+- 阅读：Raft 论文 + 《数据密集型应用系统设计》(DDIA) 第 5、7、8 章
 
-#### M24 · 分布式存储
+#### M32 · 分布式存储 + 项目③ 启动
 
 - 分布式 KV/存储设计：分片（一致性哈希）、副本、读写 quorum、故障恢复
 - 分布式表/分库分表、分布式事务在存储层的应用；对象存储概念
 - **交付**：**distributed-kv 立项**——Raft 库 + 分片路由 + 客户端 SDK，节点宕机自动切换，跑通故障恢复用例
+- 阅读：《数据密集型应用系统设计》(DDIA) 第 9 章
 
-#### M25 · 云原生
+#### M33 · 部署与可观测 + 项目③ 收官
 
-- Kubernetes：Pod/Deployment/Service/Ingress/ConfigMap、资源与调度、探针
-- Helm、Operator 概念、K8s 网络与存储基础
-- CI/CD：GitHub Actions/GitLab CI、镜像仓库、自动化测试与部署流水线
-- **交付**：把 distributed-kv（或平台）部署上 K8s（Helm chart + 滚动更新 + 探针），CI/CD 全自动发布
+> 本月把「云原生」与「可观测性」合为一个月。**必做**项控制在预算内，标注「选修深入」的部分时间不够就跳过，不影响毕业验收。
 
-#### M26 · 可观测性 + 性能
+- **必做**：Kubernetes 核心——Pod/Deployment/Service/Ingress/ConfigMap、资源与调度、探针；CI/CD 流水线（GitHub Actions 或 GitLab CI + 镜像仓库）
+- **必做**：Prometheus + Grafana（指标设计 RED/USE、告警规则）；OpenTelemetry 全链路追踪入门（Jaeger/Tempo 跑通一次）
+- **必做**：把 distributed-kv 部署上 K8s（滚动更新 + 探针），并挂上 Grafana 看板与一条告警
+- **选修深入**：Helm chart 与 Operator 概念、K8s 网络与存储基础、ELK/Loki 日志体系、容量评估与全链路压测体系、一篇容量评估与性能调优长文
+- Go 性能调优实战：GC、锁、内存、网络
+- **交付**：**distributed-kv 收官**——K8s 上滚动更新 + 探针 + 故障恢复用例 + 可观测看板 + 告警演练；**项目讲述稿 + 简历第三次更新（三个项目全部量化）**
+- 阅读：Kubernetes 官方入门文档 + Prometheus 官方入门
 
-- Prometheus + Grafana（指标设计：RED/USE）、告警规则
-- ELK/Loki 日志体系、OpenTelemetry 全链路追踪（Jaeger/Tempo）
-- Go 性能调优实战：GC、锁、内存、网络；容量规划与压测体系（全链路压测思路）
-- **交付**：可观测三件套落地 + Grafana 看板 + 告警演练；一篇容量评估与性能调优长文。**项目③ 收官**（distributed-kv 或 observability-platform 二选一做深）
+#### M34 · 系统设计 + 源码深挖
 
-#### M27 · 系统设计（一）
+- 方法论：需求澄清→估算→API→数据模型→高层架构→深入→权衡；案例精讲：短链、秒杀、IM 消息、Feed 流、网盘、支付系统
+- 框架源码选读：Gin、GORM、etcd/raft、grpc-go
+- 中间件原理各挑一个模块：Redis 持久化/主从、MySQL redo log/MVCC、Kafka ISR
+- **交付**：系统设计文档 5 篇（每篇含估算、架构图、故障与扩展方案）+ 白板讲解录音回听；源码阅读笔记 6 篇 + 1 次技术分享（录视频）；**面试题库开始滚动编写**（每题 = 原理 + 自己的项目佐证）
+- 阅读：《System Design Interview》(Alex Xu) + 《Go 语言高级编程》选章
 
-- 方法论：需求澄清→估算→API→数据模型→高层架构→深入→权衡
-- 案例精讲：短链、秒杀、IM 消息、Feed 流、网盘、支付系统
-- **交付**：系统设计文档 5 篇（每篇含估算、架构图、故障与扩展方案）；练习白板讲解（录音回听）
+> 注：Go runtime（调度器、GC、chan/map）的源码走读已放在 M23 完成，本月不再重复，专注框架与中间件。
 
-#### M28 · 源码与原理深挖
-
-- Go runtime：调度器、GC、chan/map 源码走读
-- 框架源码：Gin、GORM、etcd/raft、grpc-go 选读；中间件原理：Redis、MySQL、Kafka 各挑一个模块（Redis 持久化/主从、MySQL redo log/MVCC、Kafka ISR）
-- **交付**：源码阅读笔记 6 篇 + 1 次技术分享（录视频）
-
-#### M29 · 面试准备（一）：八股 + 算法
+#### M35 · 面试准备（一）：八股 + 算法
 
 - 专题复习：Go 语言、MySQL、Redis、MQ、操作系统、网络、分布式（结合自己的项目组织答案，不背题）
 - LeetCode 高频 150 题复盘（重点：手撕不出 bug）；系统设计再练 5 题
-- **交付**：自建面试题库（每题 = 原理 + 自己的项目佐证）；模拟面试 ≥ 4 次
+- **交付**：自建面试题库（每题 = 原理 + 自己的项目佐证）；模拟面试 ≥ 4 次（含复盘）；**面试反馈回灌**——每次面试后把答不上的题补进题库与项目讲述稿
 
-#### M30 · 面试准备（二）+ 收官
+#### M36 · 面试准备（二）+ 收官
 
+> 收尾交付（题库定稿、GitHub 学习主页、复盘长文）在 M35 完成初稿，M36 只做定稿；本月不安排新知识点，全部时间让给面试。
+
+- 面试季：持续投递与面试，理想状态是**已拿到 offer 或处在面试流程中**——若尚未达成，继续投递，不再新增学习内容
 - 简历最终版（三个项目量化：QPS、可用性、优化幅度）；项目深挖演练（为什么这么设计、踩过什么坑、如何改进）
-- 查漏补缺 + 开源贡献（给 Go 生态提交 1–2 个 PR 更佳）
-- **最终交付**：GitHub 学习主页（项目索引 + 全年复盘长文）；进入投递/晋升冲刺
+- 查漏：**按面试反馈进行**，不预排时间——面试问到什么补什么，没有反馈就不补
+- 开源贡献（给 Go 生态提交 1–2 个 PR 更佳）
+- **最终交付**：GitHub 学习主页（项目索引 + 三年复盘长文）定稿 + 面试题库定稿
 
 ---
 
@@ -348,16 +463,28 @@ backend/
 
 | # | 项目 | 时间 | 技术点 | 收官标准 |
 |---|------|------|--------|----------|
-| 1 | mini-kv-cpp | M1–M7 | C++23、跳表/B+树、WAL、并发、CMake/CI | v1.0 tag + 压测/恢复测试报告 |
-| 2 | user-tcpip | M10 | socket、TCP 状态机、协议实现 | curl 能访问自研 HTTP demo |
-| 3 | mini-db | M11–M12 | B+树、缓冲池、WAL/MVCC、SQL 解析 | 跑通 SQL 逻辑测试集 |
-| 4 | url-shortener-pro | M16–M19 | Go、MySQL、Redis、MQ、Docker | Compose 一键起 + 压测报告 |
-| 5 | microservice-platform | M20–M22 | gRPC、注册发现、分布式事务、链路追踪 | 故障注入报告 + 完整业务链路 |
-| 6 | distributed-kv / observability | M23–M26 | Raft、分片、K8s、可观测 | 节点宕机自动切换 / 三件套落地 |
+| 1 | mini-kv | M8–M12 | C++23、哈希表、跳表、并发读写、CMake/CI | v1.0 tag + 并发压测报告（内存版，不含持久化） |
+| 2 | user-tcpip | M17–M18 | TUN/TAP 或原始套接字、TCP 状态机、HTTP | curl 能访问自研 HTTP demo |
+| 3 | mini-db | M19–M20 | B+树、缓冲池、WAL/MVCC、SQL 解析 | 跑通 SQL 逻辑测试集 |
+| 4 | url-shortener-pro | M24–M27 | Go、MySQL、Redis、MQ、Docker | Compose 一键起 + 压测报告 |
+| 5 | microservice-platform | M28–M30 | gRPC、注册发现、分布式事务三种模式、链路追踪 | 故障注入报告 + 完整业务链路 |
+| 6 | distributed-kv | M31–M33 | Raft、分片、quorum、K8s、可观测 | 节点宕机自动切换 + K8s 滚动更新 + 可观测看板 |
+
+各项目的仓库链接、当前状态与里程碑拆解见 [`04-projects/README.md`](04-projects/README.md)：1–3 已建仓（`mini-kv`、`user-tcpip`、`mini-db`，尚无源码），4–6 待建仓。
+
+## Phase 2 毕业验收
+
+对照下列五条，全部达标才算完成，而不是「学完了」：
+
+1. 三个项目均有**可运行演示** + 压测或故障报告 + 架构文档 + 项目讲述稿。
+2. 简历上三个项目均有**量化数据**（QPS、可用性、优化幅度），且每个数字都能解释来路。
+3. 面试题库覆盖 Go 语言、MySQL、Redis、MQ、操作系统、网络、分布式七个专题，**每题都有自己的项目佐证**。
+4. 模拟面试 ≥ 4 次，且能不看稿讲清三个项目的架构取舍与踩坑。
+5. 手上**有 offer 或处在面试流程中**——这是跳槽目标的唯一硬指标。
 
 ## 贯穿性任务（全程）
 
-- **LeetCode**：M5 起每周 3–5 题（周末集中 2h + 碎片时间），按专题推进，累计约 500 题；每题写清复杂度与至少一种 follow-up。
+- **LeetCode**：M3 起每周 3–5 题（周末集中 2h + 碎片时间），按专题推进，累计约 500–600 题；每题写清复杂度与至少一种 follow-up。
 - **周记**：每周日 30 分钟——本周做了什么、卡在哪、下周计划；每月最后一天写月度复盘并打 tag。
 - **技术输出**：每月至少 1 篇博客/笔记（项目复盘、源码解析、原理推演）。
 
@@ -365,13 +492,14 @@ backend/
 
 1. 这个月的交付物能否在 5 分钟内演示给别人看？
 2. 能否不看资料给同事讲清楚本月 3 个核心概念（画图讲）？
-3. 代码是否进了 CI、测试是否覆盖核心路径？
+3. 代码是否进了 CI、测试是否覆盖核心路径？（M2 起适用，CI 从 M2 接入）
 4. LeetCode 是否按量完成、错题是否重做？
-5. 时间投入是否 ≥ 70h？不足则下月排期自动顺延。
+5. 时间投入是否 ≥ 70h？不足则**下月降载补课，不顺延**——3 年是硬上限。
 
 ## 核心资源
 
-**C++**（基线 C++23）：《C++ Primer》（基础，止于 C++11）→《Effective Modern C++》→《C++20 - The Complete Guide》+《C++23 - The Complete Guide》(Josuttis)→《C++ Concurrency in Action》；cppreference（以 C++23 为准）；《STL 源码剖析》选读；C 语言不单独安排学习，用到时查 K&R / man 手册
+**C**（主教材《Modern C》Jens Gustedt，覆盖 C23，已在 `07-resources/modernC.pdf`）：《Modern C》为主线，辅以《C 程序设计语言》(K&R) 对照 + 《C 陷阱与缺陷》+《C 专家编程》；man 手册随时查
+**C++**（基线 C++23）：《C++ Primer》（基础，止于 C++11）→《Effective Modern C++》→《C++20 - The Complete Guide》+《C++23 - The Complete Guide》(Josuttis)→《C++ Concurrency in Action》；cppreference（以 C++23 为准）；《STL 源码剖析》重点读（M12 第二遍的依据）
 **算法**：LeetCode（Hot 100 → 剑指 Offer → 专题）；《算法（第 4 版）》；《Hello 算法》；《算法导论》工具书
 **计组**：《深入理解计算机系统》(CSAPP) + CMU 15-213 Lab
 **操作系统**：《OSTEP》+ MIT 6.S081 (xv6) 实验（至少做 2 个）；APUE 选读
@@ -379,10 +507,12 @@ backend/
 **数据库**：《MySQL 是怎样运行的》+ CMU 15-445（Bustub）+ 《数据库系统内幕》+ 《Redis 设计与实现》
 **Go**：《Go 程序设计语言》→《Go 专家编程》→《Go 语言高级编程》；Go 官方 blog（Scheduler/GC 等）
 **分布式/架构**：《数据密集型应用系统设计》(DDIA) + Raft 论文与可视化 +《System Design Interview》(Alex Xu) + 《大型网站技术架构》
+**云原生与可观测**：Kubernetes 官方文档 + Prometheus 官方文档；Jaeger/Tempo、ELK/Loki 官方文档按需查
 
 ## 风险与预案
 
-- **时间不足**：优先砍「阅读量」，永不砍「项目交付」；每季度允许 1 个月的弹性缓冲（顺延而非压缩）。
-- **某月延期**：允许最多延 1 个月，连续两次延期则重新评估目标速度，调低月度目标。
-- **贪多嚼不烂**：每个技术点以「能在项目里用出来」为准；源码/论文类内容做不到就先用起来，M28 集中补。
-- **倦怠期**（约 M8、M19、M26 附近常见）：切换为「输出模式」（写文/录分享/做演讲），降低新知识输入量。
+- **时间不足**：优先砍「阅读量」与「选修深入」，**永不砍项目交付**；3 年是硬上限，落后只能靠月度 5h 缓冲与阶段收口吸收，不能顺延出计划。
+- **投递窗口**：永不为学习顺延——M31 起投递是硬约束；若届时项目未收官，用手上已完成的项目投递，剩余项目边面边补。
+- **某月延期**：连续两次延期则重新评估目标速度，调低月度目标与范围，而不是延长总时长。
+- **贪多嚼不烂**：每个技术点以「能在项目里用出来」为准；M33/M34 的「选修深入」跳过不影响毕业验收。
+- **倦怠期**（约 M14、M23、M31 附近常见）：切换为「输出模式」（写文/录分享/做演讲），降低新知识输入量。
