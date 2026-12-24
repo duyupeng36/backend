@@ -9,8 +9,6 @@
     "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
     "editor.formatOnType": true,
     "files.exclude": {
-        ".backend": true,
-        ".repo": true,
-        ".vscode": true
+        ".repo": true
     },
 }
