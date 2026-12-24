@@ -21,7 +21,8 @@
 **当前没有任何可运行的构建/测试/lint 命令**——不要发明。C/C++ 练习代码的编译方式以 README 各月条目为准：
 
 - C 基线：gcc `-std=c23 -Wall -Wextra`（M1 起 Makefile 写死该标准）。
-- C++ 基线：C++23；CMake + GoogleTest + sanitizer + GitHub Actions CI 从 M11 起才进入 mini-kv，出现后以其子仓内文件为准。
+- C++ 基线：C++23；CMake + GoogleTest + sanitizer + GitHub Actions CI 从 M6 起才进入 mini-kv，出现后以其子仓内文件为准。
+- 计划口径：Phase 1 = C（M1–2）→ C++（M3–6）→ 数据结构与算法（M7–11，C++ 单遍）→ mini-kv 收官（M12）→ 计组（M13–14）→ OS（M15–16）→ 网络（M17–18）→ 数据库（M19–20）；学习时间 39.5h/周（见 README「学习时间」）。
 - 格式化：`.clang-format`（`BasedOnStyle: Microsoft`、`IndentWidth: 4`、`UseTab: Never`、`ColumnLimit: 200`）；`.vscode/settings.json` 开了 `formatOnSave`，clangd 为默认 formatter。
 - clangd 索引配置在 `.clangd`：`g++ -std=c++23 -fmodules -fmodule-file=std=/home/dyp/.cache/clang-std/std.pcm`（PCM 文件已存在）。
 
