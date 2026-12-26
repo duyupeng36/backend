@@ -1,4 +1,4 @@
-BasedOnStyle: Microsoft     # 基础样式： LLVM / Google / Chromium / Mozilla / WebKit / Microsoft
+BasedOnStyle: LLVM          # 基础样式： LLVM / Google / Chromium / Mozilla / WebKit / Microsoft
 IndentWidth: 4              # 缩进宽度
 TabWidth: 4                 # tab宽度
 UseTab: Never               # 不使用 TAB

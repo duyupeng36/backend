@@ -1,6 +1,22 @@
+# C 源文件使用 C23，不继承 C++ 的驱动器和编译参数。
+If:
+  PathMatch: .*\.c$
+CompileFlags:
+  Compiler: gcc
+  Add:
+    - -xc
+    - -std=c23
+    - -Wall
+    - -Wextra
+
+---
+# C++ 源文件保留原有的 C++23 与标准库模块配置。
+If:
+  PathMatch: .*\.(cc|cpp|cxx|c\+\+)$
 CompileFlags:
   Compiler: g++
   Add:
+    - -xc++
     - -std=c++23
     - -fmodules
     - -fmodule-file=std=/home/dyp/.cache/clang-std/std.pcm

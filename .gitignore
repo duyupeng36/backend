@@ -1,3 +1,4 @@
+# Ignore nested repositories
 .repo/
 01-notes/
 02-algorithms/
@@ -6,3 +7,6 @@
 05-interview/
 06-exercises/
 07-resources/
+
+# Ignore resources files
+*.pdf
